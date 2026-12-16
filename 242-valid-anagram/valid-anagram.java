@@ -3,21 +3,15 @@ class Solution {
         if(s.length() != t.length())
             return false;
 
-        HashMap<Character, Integer> mp = new HashMap<>();
+        int[] alphabetArr = new int[26];
 
         for(int i = 0; i < s.length(); i++){
-            char ch = s.charAt(i);
-            mp.put(ch, mp.getOrDefault(ch, 0) + 1);
+            alphabetArr[s.charAt(i) - 'a']++;
+            alphabetArr[t.charAt(i) - 'a']--;
         }
 
-        for(int i = 0; i < t.length(); i++){
-            char ch = t.charAt(i);
-            if(mp.containsKey(ch)){
-                mp.put(ch, mp.getOrDefault(ch, 0) - 1);
-                if(mp.get(ch) == 0)
-                    mp.remove(ch);
-            }
-            else
+        for(int i = 0; i < alphabetArr.length; i++){
+            if(alphabetArr[i] != 0)
                 return false;
         }
         return true;
